@@ -1,0 +1,7 @@
+{
+  "name": "dicta",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
