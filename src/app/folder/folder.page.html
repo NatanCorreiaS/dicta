@@ -3,19 +3,61 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>{{ folder }}</ion-title>
+    <ion-title>Pesquise uma palavra em inglês</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="dict-page">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">{{ folder }}</ion-title>
+      <ion-title size="large">Dicionário</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong class="capitalize">{{ folder }}</strong>
-    <p>Explore <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="search-area">
+    <ion-item>
+      <ion-input placeholder="Digite uma palavra" [(ngModel)]="query" (keyup.enter)="search()"></ion-input>
+      <ion-button slot="end" color="primary" (click)="search()" [disabled]="loading">Buscar</ion-button>
+    </ion-item>
+    <div class="hint">Ex.: hello, world, apple</div>
+  </div>
+
+  <div class="status">
+    <ion-spinner *ngIf="loading"></ion-spinner>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </div>
+
+  <div class="results">
+    <ng-container *ngFor="let entry of results">
+      <ion-card>
+        <ion-card-header>
+          <ion-item lines="none">
+            <ion-label>
+              <h2 class="word">{{ entry.word }}</h2>
+              <p class="phonetic">{{ entry.phonetic || (entry.phonetics && entry.phonetics[0].text) }}</p>
+            </ion-label>
+            <ion-buttons slot="end">
+              <ion-button fill="clear" (click)="playAudio(entry)" title="Tocar pronúncia">
+                <ion-icon name="volume-high"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="origin" *ngIf="entry.origin"><strong>Origin:</strong> {{ entry.origin }}</div>
+
+          <div class="meanings" *ngFor="let m of entry.meanings">
+            <div class="part">{{ m.partOfSpeech }}</div>
+            <ol>
+              <li *ngFor="let d of m.definitions">
+                <div class="def">{{ d.definition }}</div>
+                <div class="example" *ngIf="d.example">"{{ d.example }}"</div>
+              </li>
+            </ol>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
   </div>
 </ion-content>

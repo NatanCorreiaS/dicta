@@ -117,3 +117,10 @@ ion-note {
 ion-item.selected {
   --color: var(--ion-color-primary);
 }
+
+/* Ensure main content has comfortable spacing from the menu */
+#main-content {
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
