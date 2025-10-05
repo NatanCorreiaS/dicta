@@ -8,6 +8,7 @@ import { Component } from '@angular/core';
 export class AppComponent {
   public appPages = [
     { title: 'Dicionário', url: '/folder/dict', icon: 'mail' },
+    { title: 'Histórico', url: '/history', icon: 'time' },
     { title: 'About', url: '/about', icon: 'information-circle' },
   ];
   constructor() {}

@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Histórico de buscas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clear()">Limpar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="history && history.length; else empty">
+    <ion-item *ngFor="let term of history">
+      <ion-label (click)="open(term)" style="cursor:pointer">{{ term }}</ion-label>
+      <ion-button fill="clear" slot="end" (click)="open(term)">Buscar</ion-button>
+    </ion-item>
+  </ion-list>
+  <ng-template #empty>
+    <div class="empty">Nenhuma busca no histórico.</div>
+  </ng-template>
+</ion-content>
